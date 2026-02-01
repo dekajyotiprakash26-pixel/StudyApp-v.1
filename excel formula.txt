@@ -1,0 +1,1 @@
+="<div class='card' data-id='" & ROW() & "' onclick=""this.classList.toggle('show')""><b>" & A2 & "</b><div class='ans'>" & B2 & "<br><small>Topic: " & C2 & "</small><br><button onclick=""saveQuestion(event, this)"">Save</button> <button onclick=""bookmarkQuestion(event, this)"">Bookmark</button></div></div>"

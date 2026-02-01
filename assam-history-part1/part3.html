@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Q&A Notes</title>
+
+<style>
+
+/* ===== SOFT PAPER / GOVERNMENT PDF THEME ===== */
+
+body{
+  font-family: "Georgia", "Times New Roman", serif;
+  background:#F4E3C8;   /* paper beige */
+  color:#4b3a2f;        /* dark brown text */
+  padding:18px;
+  line-height:1.7;
+}
+
+/* Question Card */
+.card{
+  background:#F4E3C8;
+  padding:16px;
+  margin-bottom:16px;
+  border-radius:6px;
+  cursor:pointer;
+  border:1px solid #d8c7b0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+/* Question */
+.card b{
+  color:#3E3327;
+  font-size:18px;
+  font-weight:600;
+}
+
+/* Answer */
+.ans{
+  display:none;
+  margin-top:12px;
+  color:#4b3a2f;
+  font-size:16px;
+}
+
+/* Show answer */
+.card.show .ans{
+  display:block;
+}
+
+/* Topic */
+.ans small{
+  display:block;
+  margin-top:6px;
+  color:#6b5647;
+  font-style:italic;
+}
+
+/* Buttons */
+button{
+  margin-top:10px;
+  background:#e8d6bd;
+  color:#3b2a20;
+  border:1px solid #c8b49a;
+  padding:6px 10px;
+  border-radius:4px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+button:hover{
+  background:#ddc8aa;
+}
+
+/* Done button */
+button.done{
+  background:#cde0c6;
+  border-color:#7aa57a;
+  color:#2f5d2f;
+  cursor:default;
+}
+
+/* Headings */
+h2, h3{
+  color:#3b2a20;
+}
+
+/* Divider */
+hr{
+  border:none;
+  border-top:1px solid #d8c7b0;
+  margin:20px 0;
+}
+
+/* Saved + All Questions labels */
+.saved, .all-q{
+  color:#6b5647;
+}
+
+/* Bookmark highlight */
+.card.bookmarked{
+  border:2px solid #b08900;
+  background:#fff3c9;
+}
+
+/* Capitalise first letters */
+.card b,
+.ans{
+  text-transform: capitalize;
+}
+
+/* 3-dot menu */
+.menu-container{
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+}
+
+.menu-btn{
+  font-size: 22px;
+  background: #e8d6bd;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.menu{
+  display: none;
+  margin-top: 6px;
+  background: #f4e3c8;
+  border: 1px solid #c8b49a;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.menu button{
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.menu button:hover{
+  background:#ddc8aa;
+}
+
+
+/* Saved section: force Remove button to bottom */
+#savedSection .card{
+  display:flex;
+  flex-direction:column;
+}
+
+#savedSection button{
+  align-self:flex-start;   /* left aligned */
+  margin-top:12px;        /* space from question */
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="menu-container">
+  <button class="menu-btn" onclick="toggleMenu()">+</button>
+  <div id="menu" class="menu">
+     <button onclick="goTop()">Go to Top</button>
+    <button onclick="goToBookmark()">Go to Bookmark</button>
+    <button onclick="loadOriginal()">Original Order</button>
+    <button onclick="loadSet1()">Random Set 1</button>
+    <button onclick="loadSet2()">Random Set 2</button>
+  </div>
+</div>
+
+<h2>ASSAM HISTORY</h2>
+
+<h3 class="saved">Saved (Weak) Questions</h3>
+<div id="savedSection"></div>
+
+<hr>
+
+
+
+<h3 class="all-q">All Questions</h3>
+<h3 id="qCount">Total Questions: 0</h3>
+
+
+<div id="allQuestions">
+
+
+
+
+<!-- PASTE EXCEL CONTENT BELOW -->
+
+
+
+
+
+
+
+
+
+
+
+<div class='card' data-id='2' onclick="this.classList.toggle('show')"><b>pratap singha reign duration</b><div class='ans'>1603 to 1641<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='3' onclick="this.classList.toggle('show')"><b>pratap singha after which king</b><div class='ans'>sukhampha (1552 to 1603)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='4' onclick="this.classList.toggle('show')"><b>pratp singha @</b><div class='ans'>susengpha/ burha raja/ buddhi swarganaryan/ gajapati<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='5' onclick="this.classList.toggle('show')"><b>which ahom ruler is known as susengpha</b><div class='ans'>pratap singha (susengpha/ burha raja/ buddhi swarganaryan/ gajapati)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='6' onclick="this.classList.toggle('show')"><b>which ahom ruler is known as burha raja? Why?</b><div class='ans'>pratap singha, ascended the throne in old age (susengpha/ burha raja/ buddhi swarganaryan/ gajapati)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='7' onclick="this.classList.toggle('show')"><b>which ahom ruler is known as buddhi swargnarayan</b><div class='ans'>pratap singha (susengpha/ burha raja/ buddhi swarganaryan/ gajapati)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='8' onclick="this.classList.toggle('show')"><b>which ahom ruler is known as gajapati? Why</b><div class='ans'>pratap singha, fondness towards elephants (susengpha/ burha raja/ buddhi swarganaryan/ gajapati)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='9' onclick="this.classList.toggle('show')"><b>first census during the reign of suhung but overall census on modern line by which king</b><div class='ans'>pratap singha (susengpha/ burha raja/ buddhi swarganaryan/ gajapati)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='10' onclick="this.classList.toggle('show')"><b>which ahom king adopted the assamese lang. as official lang.</b><div class='ans'>pratap singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='11' onclick="this.classList.toggle('show')"><b>barphukan post was created by? 1st borphukan</b><div class='ans'>pratap singha, lanipanisia<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='12' onclick="this.classList.toggle('show')"><b>barphukan post why? 1st?</b><div class='ans'>to govern west of kaliabor, lanipanisia<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='13' onclick="this.classList.toggle('show')"><b>what are the towns built by pratap singha</b><div class='ans'>darika, mathurapur, gaipur, chinthali<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='14' onclick="this.classList.toggle('show')"><b>"barbaruah" post created by? 1st? Why </b><div class='ans'>pratap singha, momai tamuli, to govern the east of kaliabor<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='15' onclick="this.classList.toggle('show')"><b>barphukan vs barbaruah</b><div class='ans'>barphukan: west of kaliabor, 1st: lanipanisia> barbaruah: east of kaliabor, momai tamuli<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='16' onclick="this.classList.toggle('show')"><b>post created by pratp singha</b><div class='ans'>barphukan, barbaruah<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='17' onclick="this.classList.toggle('show')"><b>paik system was introduced by? Reign</b><div class='ans'>momai tamuli, during pratap singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='18' onclick="this.classList.toggle('show')"><b>pratap singhas contemporaries of mughal</b><div class='ans'>jahangir and sahjahan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='19' onclick="this.classList.toggle('show')"><b>first mughal invasion of ahom by whom ? When? Reign?</b><div class='ans'>by jahangir, 1615 during the reign of pratap singha (battle of bharali)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='20' onclick="this.classList.toggle('show')"><b>battle of bharali when? Bw? @</b><div class='ans'>1615, mughal (jahangir) vs pratap singha (ahom), aka battle of samdhara<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='21' onclick="this.classList.toggle('show')"><b>ahom contamporary of jahangir and sahjahan</b><div class='ans'>pratap singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='22' onclick="this.classList.toggle('show')"><b>koch __ was annexed by which non assam dynasty? Ruler of koch __ ?</b><div class='ans'>koch hajo was annexed by jahangir, parikshit narayan ( son of raghudev)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='23' onclick="this.classList.toggle('show')"><b>first ahom-mughal war when? Bw rulers? Aka</b><div class='ans'>battle of bharali in 1615, jahangir vs pratap singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='24' onclick="this.classList.toggle('show')"><b>who was the mughal governer of bengal during battle of bharali?  He orderd which two imperial officer to attack ahom</b><div class='ans'>under jahangir mughal governer of bengal shiekh quasim khan, ordered abu bakr and syed hakim<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='25' onclick="this.classList.toggle('show')"><b>which ahom ex officer helped mughal during battle of bharali</b><div class='ans'>aikhek burhagohain<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='26' onclick="this.classList.toggle('show')"><b>first ahom-mughal war fought on the bank of </b><div class='ans'>bharali river @bank of bharali 1615<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='27' onclick="this.classList.toggle('show')"><b>who is balinarayan</b><div class='ans'>brother of parikhshit narayan of koch hajo (son of raghudev), after the battle of bharali 1615 he was installed on the ahom occupied territory of mughal by pratap singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='28' onclick="this.classList.toggle('show')"><b>balinarayan title? Given by</b><div class='ans'>dharmanarayan given by pratap singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='29' onclick="this.classList.toggle('show')"><b>treaty of asurar ali bw? When? Signed where</b><div class='ans'>in 1639 bw pratap singha (ahom) vs sahjahan (mughal), in kaliabor<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='30' onclick="this.classList.toggle('show')"><b>after the battle of bharali what treaty signed with mughals and when? Signed where?</b><div class='ans'>in 1639 treaty of asurar ali was signed in kaliabor<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='31' onclick="this.classList.toggle('show')"><b>who was the mughal king when treaty of asurar ali was signed</b><div class='ans'>sahjahan (1628 to 1658), signed in 1639<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='32' onclick="this.classList.toggle('show')"><b>In which month and year was the Treaty of Asurar Ali signed?</b><div class='ans'>February 1639<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='33' onclick="this.classList.toggle('show')"><b>Who represented the Ahom Kingdom and mughal in the treaty of asurar ali negotiations?</b><div class='ans'>Momai Tamuli Borbarua vs allah yar khan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='34' onclick="this.classList.toggle('show')"><b>Who was the Mughal representative (faujdar) in the Treaty of Asurar Ali</b><div class='ans'>Allah Yar Khan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='35' onclick="this.classList.toggle('show')"><b>During whose reign (ahom) was the Treaty of Asurar Ali signed?</b><div class='ans'>Susenghphaa (Pratap Sinha Singha / Burha Raja)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='36' onclick="this.classList.toggle('show')"><b>What present-day location is associated with Asurar Ali?</b><div class='ans'>Rajgarh Road, Guwahati<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='37' onclick="this.classList.toggle('show')"><b>What does utarkul mean in the Treaty of Asurar Ali context?</b><div class='ans'>Northern bank of the Brahmaputra<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='38' onclick="this.classList.toggle('show')"><b>What does dakhinkul mean in the Treaty of Asurar Ali context?</b><div class='ans'>Southern bank of the Brahmaputra<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='39' onclick="this.classList.toggle('show')"><b>Why is the Treaty of Asurar Ali called a watershed moment?</b><div class='ans'>It ended prolonged Ahom–Mughal conflicts since 1615<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='40' onclick="this.classList.toggle('show')"><b>Which region of Assam came under Mughal control after the treaty?</b><div class='ans'>Western Assam including Gauhati<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='41' onclick="this.classList.toggle('show')"><b>Which provision shows diplomatic pragmatism after Treaty of Asurar Ali?</b><div class='ans'>Establishment of trade and commerce bw mughal and ahom<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='42' onclick="this.classList.toggle('show')"><b>Who managed trade from Ahom and mughal side after Treaty of Asurar Ali?</b><div class='ans'>Kanu Sharma and Sanatan vs Sheikh Meda<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='43' onclick="this.classList.toggle('show')"><b>Who represented Mughal commercial interests?</b><div class='ans'>Sheikh Meda<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='44' onclick="this.classList.toggle('show')"><b>Why is Momai Tamuli Borbarua called the progenitor of stable diplomacy?</b><div class='ans'>He negotiated and institutionalized long-term peace in the treaty of asurar ali in 1639<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='45' onclick="this.classList.toggle('show')"><b>the treaty of asurar ali (1639) signed bw other than rulers?</b><div class='ans'>allah Yar Khan vs momai tamuli<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='46' onclick="this.classList.toggle('show')"><b>the treaty of asurar ali @</b><div class='ans'>Ghilajarigmaj Treaty<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='47' onclick="this.classList.toggle('show')"><b>which places formed the northern and southern boundaries bw mughal and ahom after the treaty of asurar ali</b><div class='ans'>northern b: Barnadi (Baradi / Bamadi) River> southern b. : Asurar Ali near Guwahati.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='48' onclick="this.classList.toggle('show')"><b>Which river formed the northern boundary for mughal and ahom after the treaty of asurar ali?</b><div class='ans'>Barnadi (Baradi / Bamadi) River.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='49' onclick="this.classList.toggle('show')"><b>Which river formed the southern boundary for mughal and ahom after the treaty of asurar ali?</b><div class='ans'>Asurar Ali near Guwahati.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='50' onclick="this.classList.toggle('show')"><b>who is mongola devi</b><div class='ans'>pratap singha establishe alliance with the koch hajo ruler parikshit narayan by marrying his daughter mongola devi<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='51' onclick="this.classList.toggle('show')"><b>pratap singha sons? And their @?</b><div class='ans'>jayaditya singha (@surampha), sutingpha (@noriya raja), sai<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='52' onclick="this.classList.toggle('show')"><b>who is known as bhaga raja</b><div class='ans'>son of susengpha jayaditya singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='53' onclick="this.classList.toggle('show')"><b>who is known as bhagania raja</b><div class='ans'>jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='54' onclick="this.classList.toggle('show')"><b>bhaga raja vs bhaganiya raja</b><div class='ans'>bhaga raja: jayaditya singha | bhagania raja: jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='55' onclick="this.classList.toggle('show')"><b>who is known as kekora raja</b><div class='ans'>sutingpha @nariya raja ( son of pratap singha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='56' onclick="this.classList.toggle('show')"><b>who is known as nariya raja</b><div class='ans'>sutingpha (@kekora raja) (son of pratap singha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='57' onclick="this.classList.toggle('show')"><b>sutingpha @? Why? Son of?</b><div class='ans'>sutingpha son of pratap singha @noriya raja @kekora raja, defect in spine<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='58' onclick="this.classList.toggle('show')"><b>What is the Paik system?</b><div class='ans'>The Paik system was a state-controlled labour and military organization in medieval Assam under the Ahom rule, where every adult male between 16 to 50 years was registered as a paik and had to render service to the State in rotation.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='59' onclick="this.classList.toggle('show')"><b>Who was called a Paik?</b><div class='ans'>A Paik was any adult male citizen of the Ahom kingdom who was enrolled for compulsory state service as a soldier in war and as a labourer in times of peace.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='60' onclick="this.classList.toggle('show')"><b>What was the age limit for Paik registration?</b><div class='ans'>Every male between the age of 16 and 50 years was compulsorily registered as a paik.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='61' onclick="this.classList.toggle('show')"><b>What is a Got?</b><div class='ans'>A Got was the smallest working unit under the Paik system, consisting of four paiks initially, later reduced to three paiks.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='62' onclick="this.classList.toggle('show')"><b>How did the rotational service system in paik system work?</b><div class='ans'>In each got, one paik served the State for three months a year (later four months), while the remaining paiks maintained his land and household.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='63' onclick="this.classList.toggle('show')"><b>What was the main objective of the Paik system?</b><div class='ans'>The main objective was to ensure a permanent supply of labour and military manpower to the State without paying regular salaries.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='64' onclick="this.classList.toggle('show')"><b>What types of services did paiks render?</b><div class='ans'>Paiks rendered military service during war and labour service such as agriculture, construction, and production during peace.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='65' onclick="this.classList.toggle('show')"><b>What is a Khel?</b><div class='ans'>A Khel was a professional and administrative group of paiks organised for a specific type of service like military, boat-building, arrow-making, or agriculture.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='66' onclick="this.classList.toggle('show')"><b>How is a Khel different from a Got?</b><div class='ans'>A Got was a small rotational unit for service, while a Khel was a large professional group responsible for a specific function of the State.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='67' onclick="this.classList.toggle('show')"><b>Give examples of professional Khels.</b><div class='ans'>Boat-building khel, arrow-making khel, cavalry khel, elephant-rearing khel.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='68' onclick="this.classList.toggle('show')"><b>Who was a Bora (Bara)?</b><div class='ans'>Bora was an officer who controlled 20 paiks.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='69' onclick="this.classList.toggle('show')"><b>Who was a Saikia?</b><div class='ans'>Saikia was an officer commanding 100 paiks under him.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='70' onclick="this.classList.toggle('show')"><b>Who was a Hazarika?</b><div class='ans'>Hazarika was an officer commanding 1000 paiks.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='71' onclick="this.classList.toggle('show')"><b>Who was a Phukan?</b><div class='ans'>Phukan was a high-ranking officer commanding about 6000 paiks.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='72' onclick="this.classList.toggle('show')"><b>What is meant by rigid control of the State?</b><div class='ans'>It means the paiks had no freedom to change profession, migrate, or engage in independent trade without state permission.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='73' onclick="this.classList.toggle('show')"><b>What is Ga-mati?</b><div class='ans'>Ga-mati was the best arable land allotted to each paik for cultivation.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='74' onclick="this.classList.toggle('show')"><b>How much land was given to each paik?</b><div class='ans'>Each paik was allotted two puras of ga-mati land.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='75' onclick="this.classList.toggle('show')"><b>Was the ga-mati land hereditary?</b><div class='ans'>No, the land was not hereditary and belonged to the khel or community.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='76' onclick="this.classList.toggle('show')"><b>Who owned the land under the Paik system?</b><div class='ans'>The land belonged to the State and the khel, not to individual paiks.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='77' onclick="this.classList.toggle('show')"><b>Why is the Paik system called a labour system?</b><div class='ans'>Because it provided free compulsory labour to the State.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='78' onclick="this.classList.toggle('show')"><b>Why is the Paik system also called a military system?</b><div class='ans'>Because paiks formed the backbone of the Ahom army during wars.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='79' onclick="this.classList.toggle('show')"><b>How did the Paik system strengthen the Ahom State?</b><div class='ans'>It ensured continuous manpower, economic production, and military strength without financial burden on the treasury.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='80' onclick="this.classList.toggle('show')"><b>Mention two defects of the Paik system.</b><div class='ans'>It led to exploitation, lack of personal freedom, and growth of bonded labour.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='81' onclick="this.classList.toggle('show')"><b>What is a bondsman?</b><div class='ans'>A bondsman is a person forced into service due to unpaid debt.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='82' onclick="this.classList.toggle('show')"><b>jaydhawaj singha @</b><div class='ans'>sutamla<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='83' onclick="this.classList.toggle('show')"><b>sutamla @</b><div class='ans'>jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='84' onclick="this.classList.toggle('show')"><b>auniati satra where? During the reign of?</b><div class='ans'>majuli, jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='85' onclick="this.classList.toggle('show')"><b>dakshinpat satra where? During the reign of?</b><div class='ans'>majuli, jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='86' onclick="this.classList.toggle('show')"><b>mughal invasion of mir jumla during the reign of</b><div class='ans'>jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='87' onclick="this.classList.toggle('show')"><b>who is bahgania raja? Reson</b><div class='ans'>jayadhwaj singha @sutamla is known as bhagania raja, during the attack of mir jumla he ran to namrup in fear<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='88' onclick="this.classList.toggle('show')"><b>which ahom ruler is the contmporary of aurangzeb</b><div class='ans'>sutamla @bhagania raja<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='89' onclick="this.classList.toggle('show')"><b>sutamla @ jayadhwaj singha is contemporary of which mughal ruler</b><div class='ans'>aurangzeb 1658 to 1707 AD<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='90' onclick="this.classList.toggle('show')"><b>first ahom ruler to introduce coins? Shape?</b><div class='ans'>jayadhwaj singha @ sutamla, octagonal<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='91' onclick="this.classList.toggle('show')"><b>capital during jayadhwaj singha @sutamla</b><div class='ans'>garhgaon<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='92' onclick="this.classList.toggle('show')"><b>mir jumla invaded the ahom kingdom when? Reign?</b><div class='ans'>in jan 1662, jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='93' onclick="this.classList.toggle('show')"><b>Mir Jumla invaded the Ahom kingdom and occupied the Ahom capital, Garhgaon. A treaty was signed between him and the Ahom kingdom in 1663. When did Ahoms forced the Mughals to given up Koch Hajo and accept the river Manas as the boundary?</b><div class='ans'>Ahoms forced the Mughals in 1681 to give up Koch Hajo and accept the river Manas as the boundary.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='94' onclick="this.classList.toggle('show')"><b>ahom mughal conflict period?</b><div class='ans'>Ahom–Mughal conflicts refer to the period between the first Mughal attack on the Ahom kingdom in <br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='95' onclick="this.classList.toggle('show')"><b>who was the commander in chief of ahom when mir jumla attacked? Appointed by</b><div class='ans'>baduli phukan, jayadhwaj singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='96' onclick="this.classList.toggle('show')"><b>who is baduli phukan</b><div class='ans'>baduli phukan was the commander in chief during the mir jumla invasion in 1662 apnt by jayadhwaj singha but in fear he joined the mughal side where he is appointed as subedar by mughal<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='97' onclick="this.classList.toggle('show')"><b>mughal appointed baduli phukan as</b><div class='ans'>subedar<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='98' onclick="this.classList.toggle('show')"><b>who is the mastermind of treaty of ghilazarighat in 1663</b><div class='ans'>atan burhagohain<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='99' onclick="this.classList.toggle('show')"><b>who is the borgohain during treaty of ghilazarighat</b><div class='ans'>atan burhagohain<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='100' onclick="this.classList.toggle('show')"><b>the treaty of ghilazarighat signed when</b><div class='ans'>22 january 1663<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='101' onclick="this.classList.toggle('show')"><b>treaty of ghilazarighar negotiation done by on both side?</b><div class='ans'>dalir khan (mughal) vs atan burhagohain (ahom)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='102' onclick="this.classList.toggle('show')"><b>who is ramani gabhoru? @</b><div class='ans'>ahom princess sent to marry aurangzeb son azam sah or azam tara ac to terms of treaty of ghilazarighat, rehmat bano begum<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='103' onclick="this.classList.toggle('show')"><b>who is rehmat bano begum</b><div class='ans'>wifre of azam sah/azan tara, ahom princess @ramani gabhoru, treaty of ghilazarighat 1663 deal<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='104' onclick="this.classList.toggle('show')"><b>who is azamsah or azam tara? Related to which treaty</b><div class='ans'>son of aurangzeb>husban of ramani gabhoru, treaty of ghilazarighat 1663<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='105' onclick="this.classList.toggle('show')"><b>who is fathiya ibariya</b><div class='ans'>mughal writer came with mir jumla to write down about invasion of mir jumla 1663<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='106' onclick="this.classList.toggle('show')"><b>sihabuddin talish is written by? Related to ?</b><div class='ans'>fathiya ibariya, related to mir jumla invasion of ahom during jayadhwaj singha in 1662 and treaty of ghilazarighat in 22 jan 1663<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='107' onclick="this.classList.toggle('show')"><b>where is ghilazarighat situated</b><div class='ans'>tipam<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='108' onclick="this.classList.toggle('show')"><b>terms of treaty of ghilazarighat</b><div class='ans'>sent one ahom princess (ramani gabhoru) to merry azam sah + sent a tipam princess<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='109' onclick="this.classList.toggle('show')"><b>who was the faujdar of __ after mir jumla treaty</b><div class='ans'>rashid kha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='110' onclick="this.classList.toggle('show')"><b>who is rashid kha</b><div class='ans'>after the treaty of ghilazarighat mir jumla returned by making rashid kha as the faujdar of guwahati<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='111' onclick="this.classList.toggle('show')"><b>which satras are established by jayadhwaj singha</b><div class='ans'>auniati satra, dakhinpat satra, rangalugar satra, harmur satra, jakhalabandha satra<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='112' onclick="this.classList.toggle('show')"><b>cheuni ali built by</b><div class='ans'>jayadhwaj singha @ sutamla<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='113' onclick="this.classList.toggle('show')"><b>bhomoraguri ali built by</b><div class='ans'>jayadhwaj singha @ sutamla<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='114' onclick="this.classList.toggle('show')"><b>bhatipur tan is built by</b><div class='ans'>jayadhwaj singha @ sutamla<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='115' onclick="this.classList.toggle('show')"><b>when sutamla died</b><div class='ans'>in 1663 after the treaty of ghilazarighat<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='116' onclick="this.classList.toggle('show')"><b>meaning of deodhar</b><div class='ans'>astrologer<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='117' onclick="this.classList.toggle('show')"><b>meaning of kotoki</b><div class='ans'>envoy (diplomatic messenger)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='118' onclick="this.classList.toggle('show')"><b>bhagania raja builts</b><div class='ans'>cheuni ali, bhomoraguri ali, bhatipar tan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='119' onclick="this.classList.toggle('show')"><b>who became the king after jayadhwaj singha</b><div class='ans'>chakradhwaj singha or supungmung (cousin of sutamla)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='120' onclick="this.classList.toggle('show')"><b>supungmung @</b><div class='ans'>chakradhwaj singha or supungmung<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='121' onclick="this.classList.toggle('show')"><b>chakradhwaj singha reign</b><div class='ans'>1663 to 1669<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='122' onclick="this.classList.toggle('show')"><b>which ahom ruler was presented khelat by aurangzeb </b><div class='ans'>khelat: robe of being under aurangzeb - chakradhwaj singha, he rejected it<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='123' onclick="this.classList.toggle('show')"><b>which ahom ruler re captured guwhati from _____</b><div class='ans'>chakradhwaj singha @supungmung, aurangzeb (mughal)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='124' onclick="this.classList.toggle('show')"><b>ram sing was sent by ____? To perticipate in _____? During the reign of ahom king ______?</b><div class='ans'>aurangzeb, battle of alaboi 1669, chakradhwaj singha @supungmung<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='125' onclick="this.classList.toggle('show')"><b>who is the commander in chief or main senapati from mughal side during battle of alaboi</b><div class='ans'>ram sing, battle of alaboi 1669 <br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='126' onclick="this.classList.toggle('show')"><b>ram singh was accompanied by</b><div class='ans'>guru tag bahadur (9th) + 5 pir<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='127' onclick="this.classList.toggle('show')"><b>who is guru tegh bahadur ? Reltion with ahom</b><div class='ans'>9th guru, during battle of alaboi ram singh accompanied by tag bahadur also built the only gurudwara in in assam dhubri <br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='128' onclick="this.classList.toggle('show')"><b>the only guruduwara in assam where? Built by? During which ahom & mughal ruler</b><div class='ans'>dhubri, by guru tegh bahadur, ahom>supungmung mughal>aurangzeb<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='129' onclick="this.classList.toggle('show')"><b>guru nanak first visited assam when and where</b><div class='ans'>dhubri in 1505<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='130' onclick="this.classList.toggle('show')"><b>chakradhwaj singh is descendent of which ahom ruler</b><div class='ans'>suhungmung<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='131' onclick="this.classList.toggle('show')"><b>battle of alaboi when? Bw?</b><div class='ans'>august 1669, ram singh(aurangzeb) vs supungmung<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='132' onclick="this.classList.toggle('show')"><b>who is madnavati</b><div class='ans'>female warrior on the mughal side during battle of alaboi in aug 1669<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='133' onclick="this.classList.toggle('show')"><b>battle of alaboi mughal side?</b><div class='ans'>ram singh (main senapati) + madnavati<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='134' onclick="this.classList.toggle('show')"><b>battle of alaboi losses from ahom side</b><div class='ans'>10k assamese soldiers martyred<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='135' onclick="this.classList.toggle('show')"><b>whn chakradhwaj singha dies </b><div class='ans'>in 1670 after battle of alaboi in 1669<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='136' onclick="this.classList.toggle('show')"><b>lachit barphukan birth? Death?</b><div class='ans'>24 November 1622 – 25 April 1672<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='137' onclick="this.classList.toggle('show')"><b>lachit barphukan birthday</b><div class='ans'>24 nov 1622<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='138' onclick="this.classList.toggle('show')"><b>lachit barphukan death when</b><div class='ans'>25 april 1672<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='139' onclick="this.classList.toggle('show')"><b>who is the astrologer of lachit barphukan</b><div class='ans'>achyutananda doloi<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='140' onclick="this.classList.toggle('show')"><b>who became the king after chakradhwaj singha</b><div class='ans'>udayaditya singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='141' onclick="this.classList.toggle('show')"><b>udayaditya singha reign</b><div class='ans'>1670 to 1673<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='142' onclick="this.classList.toggle('show')"><b>brothers of chakradhwaj singha</b><div class='ans'>udayaditya singha (sunyatpha) (maju gohain), ramdhwaj singha (suklampha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='143' onclick="this.classList.toggle('show')"><b>sunyatpha @</b><div class='ans'>udayaditya singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='144' onclick="this.classList.toggle('show')"><b>udayaditya singha @</b><div class='ans'>sunyatpha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='145' onclick="this.classList.toggle('show')"><b>during the reign of _____ ahoms can make their own canon under the assistance of</b><div class='ans'>udayaditya singha, soladhora baruah<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='146' onclick="this.classList.toggle('show')"><b>What was the Battle of Saraighat?</b><div class='ans'>A major naval battle fought between the Ahom Kingdom and the Mughal Empire.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='147' onclick="this.classList.toggle('show')"><b>When was the Battle of Saraighat fought?</b><div class='ans'>1671 AD<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='148' onclick="this.classList.toggle('show')"><b>Where was the Battle of Saraighat fought?</b><div class='ans'>On the Brahmaputra River near Saraighat, Guwahati (Assam).<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='149' onclick="this.classList.toggle('show')"><b>Which two powers fought the Battle of Saraighat?</b><div class='ans'>Ahom Kingdom vs Mughal Empire.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='150' onclick="this.classList.toggle('show')"><b>Who was the Ahom commander in the battle?</b><div class='ans'>Lachit Borphukan.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='151' onclick="this.classList.toggle('show')"><b>Who led the Mughal forces?</b><div class='ans'>Raja Ram Singh I.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='152' onclick="this.classList.toggle('show')"><b>The Battle of Saraighat was mainly a ______ battle.</b><div class='ans'>Naval (river) battle.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='153' onclick="this.classList.toggle('show')"><b>Who won the Battle of Saraighat?</b><div class='ans'>Ahom Kingdom.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='154' onclick="this.classList.toggle('show')"><b>What was the main result of the battle?</b><div class='ans'>The Mughals were defeated and pushed back from Assam.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='155' onclick="this.classList.toggle('show')"><b>Why is the Battle of Saraighat historically important?</b><div class='ans'>It stopped Mughal expansion into Assam permanently.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='156' onclick="this.classList.toggle('show')"><b>Which river played a crucial role in the battle?</b><div class='ans'>Brahmaputra River.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='157' onclick="this.classList.toggle('show')"><b>Was Lachit Borphukan physically fit during the battle?</b><div class='ans'>No, he was seriously ill but still led the army.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='158' onclick="this.classList.toggle('show')"><b>What famous quote is associated with Lachit Borphukan?</b><div class='ans'>“My uncle is not greater than my country” (patriotism).<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='159' onclick="this.classList.toggle('show')"><b>The Ahoms used which type of warfare effectively?</b><div class='ans'>Guerrilla tactics and river strategy.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='160' onclick="this.classList.toggle('show')"><b>Were the Ahoms numerically stronger than the Mughals?</b><div class='ans'>No, the Ahoms were outnumbered.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='161' onclick="this.classList.toggle('show')"><b>What happened to Guwahati after the battle?</b><div class='ans'>Guwahati was retained by the Ahoms.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='162' onclick="this.classList.toggle('show')"><b>Was this the last major Mughal attempt to capture Assam?</b><div class='ans'>Yes.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='163' onclick="this.classList.toggle('show')"><b>In which year did Lachit Borphukan die?</b><div class='ans'>1672 AD.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='164' onclick="this.classList.toggle('show')"><b>The Battle of Saraighat symbolizes ______.</b><div class='ans'>Assamese resistance and patriotism.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='165' onclick="this.classList.toggle('show')"><b>Which modern institution is named after Lachit Borphukan?</b><div class='ans'>INS Lachit (Indian Navy warship) / Lachit Borphukan Police Academy.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='166' onclick="this.classList.toggle('show')"><b>battle of saraighat during the reign of which ahom king</b><div class='ans'>udayadtiya singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='167' onclick="this.classList.toggle('show')"><b>who was the pm or burhagohain during saraighat war</b><div class='ans'>atan burhagohain<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='168' onclick="this.classList.toggle('show')"><b>who was the mughal king during saraighat war</b><div class='ans'>aurangzeb 1658 to 1707 AD<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='169' onclick="this.classList.toggle('show')"><b>after the saraighat war what became the boundary bw mughal and ahom</b><div class='ans'>hadira chouki opp. Of goalpara<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='170' onclick="this.classList.toggle('show')"><b>udayadtiya singha died when? How?</b><div class='ans'>poisoned by debra along some nobels + ramdhwaj  singha in 1673<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='171' onclick="this.classList.toggle('show')"><b>which ahom ruler tried expedition against dafla tribe</b><div class='ans'>dafla tribe of arunachal pradesh, expedition by udayaditya singha but failed<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='172' onclick="this.classList.toggle('show')"><b>who is chakrapani</b><div class='ans'>aka: paramananda sanyasi a saint from brindaban he was folllowed by udayaditya singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- PASTE EXCEL CONTENT above -->
+
+<script>
+window.onload = function () {
+
+  function updateQuestionCount() {
+    let count = document.querySelectorAll("#allQuestions .card").length;
+    document.getElementById("qCount").innerText =
+      "Total Questions: " + count;
+  }
+
+  /* ================== STORAGE KEYS ================== */
+  const PAGE = location.pathname;
+
+  const KEY_SET1 = "order_set1_" + PAGE;
+  const KEY_SET2 = "order_set2_" + PAGE;
+  const KEY_ACTIVE_SET = "activeSet_" + PAGE;
+
+  const KEY_SAVED = "savedQ_" + PAGE;
+  const KEY_BOOKMARK = "bookmarkQ_" + PAGE;
+
+  /* ================== LOAD STORED DATA ================== */
+  let saved = JSON.parse(localStorage.getItem(KEY_SAVED)) || [];
+  let bookmarkedId = localStorage.getItem(KEY_BOOKMARK);
+  let activeSet = localStorage.getItem(KEY_ACTIVE_SET) || "original";
+
+  let container = document.getElementById("allQuestions");
+  let cards = Array.from(document.querySelectorAll(".card"));
+
+  // move all cards into container once
+  cards.forEach(card => container.appendChild(card));
+
+  /* ================== ORIGINAL ORDER ================== */
+  const originalOrder = cards.map(c => c.dataset.id);
+
+  /* ================== RANDOM ORDER GENERATOR ================== */
+  function generateRandomOrder(base) {
+    let arr = [...base];
+    for (let i = arr.length - 1; i > 0; i--) {
+      let j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  /* ================== INITIALISE FIXED RANDOM SETS ================== */
+  if (!localStorage.getItem(KEY_SET1)) {
+    localStorage.setItem(KEY_SET1, JSON.stringify(generateRandomOrder(originalOrder)));
+  }
+
+  if (!localStorage.getItem(KEY_SET2)) {
+    localStorage.setItem(KEY_SET2, JSON.stringify(generateRandomOrder(originalOrder)));
+  }
+
+  /* ================== APPLY ORDER ================== */
+  function applyOrder(order) {
+    order.forEach(id => {
+      let el = cards.find(c => c.dataset.id === id);
+      if (el) container.appendChild(el);
+    });
+  }
+
+  /* ================== RESTORE SAVED STATE ================== */
+  function restoreSavedState() {
+    saved.forEach(id => {
+      let card = document.querySelector(`.card[data-id='${id}']`);
+      if (card) markDone(card);
+    });
+  }
+
+  /* ================== APPLY LAST ACTIVE SET ================== */
+  if (activeSet === "set1") {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET1)));
+  } else if (activeSet === "set2") {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET2)));
+  } else {
+    applyOrder(originalOrder);
+  }
+
+  updateQuestionCount();
+
+  /* ================== SAVE QUESTION ================== */
+  window.saveQuestion = function (e, btn) {
+    e.stopPropagation();
+    let card = btn.closest(".card");
+    let id = card.dataset.id;
+
+    if (!saved.includes(id)) {
+      saved.push(id);
+      localStorage.setItem(KEY_SAVED, JSON.stringify(saved));
+      markDone(card);
+      renderSaved();
+    }
+  };
+
+  /* ================== BOOKMARK QUESTION ================== */
+  window.bookmarkQuestion = function (e, btn) {
+    e.stopPropagation();
+
+    document.querySelectorAll(".card.bookmarked")
+      .forEach(c => c.classList.remove("bookmarked"));
+
+    let card = btn.closest(".card");
+    let id = card.dataset.id;
+
+    localStorage.setItem(KEY_BOOKMARK, id);
+    card.classList.add("bookmarked");
+  };
+
+  /* ================== GO TO BOOKMARK ================== */
+  window.goToBookmark = function () {
+    let id = localStorage.getItem(KEY_BOOKMARK);
+    if (!id) return alert("No bookmark set");
+
+    let card = document.querySelector(`.card[data-id='${id}']`);
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("bookmarked");
+    }
+  };
+
+  /* ================== SET SWITCHERS ================== */
+  window.loadOriginal = function () {
+    applyOrder(originalOrder);
+    localStorage.setItem(KEY_ACTIVE_SET, "original");
+    restoreSavedState();
+    renderSaved();
+    updateQuestionCount();
+  };
+
+  window.loadSet1 = function () {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET1)));
+    localStorage.setItem(KEY_ACTIVE_SET, "set1");
+    restoreSavedState();
+    renderSaved();
+    updateQuestionCount();
+  };
+
+  window.loadSet2 = function () {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET2)));
+    localStorage.setItem(KEY_ACTIVE_SET, "set2");
+    restoreSavedState();
+    renderSaved();
+    updateQuestionCount();
+  };
+
+  /* ================== HELPERS ================== */
+  function markDone(card) {
+    let btn = card.querySelector("button");
+    btn.textContent = "Done";
+    btn.disabled = true;
+    btn.classList.add("done");
+  }
+
+  function resetButton(card) {
+    let btn = card.querySelector("button");
+    btn.textContent = "Save";
+    btn.disabled = false;
+    btn.classList.remove("done");
+  }
+
+  function renderSaved() {
+    let box = document.getElementById("savedSection");
+    box.innerHTML = "";
+
+    saved.forEach(id => {
+      let original = document.querySelector(`.card[data-id='${id}']`);
+      if (!original) return;
+
+      let clone = original.cloneNode(true);
+      clone.querySelectorAll("button").forEach(b => b.remove());
+
+      let rm = document.createElement("button");
+      rm.textContent = "Remove";
+      rm.onclick = function (e) {
+        e.stopPropagation();
+        removeSaved(id);
+      };
+
+      clone.appendChild(rm);
+      box.appendChild(clone);
+    });
+  }
+
+  function removeSaved(id) {
+    saved = saved.filter(x => x !== id);
+    localStorage.setItem(KEY_SAVED, JSON.stringify(saved));
+
+    let card = document.querySelector(`.card[data-id='${id}']`);
+    if (card) resetButton(card);
+
+    renderSaved();
+  }
+
+  /* ================== RESTORE STATES ================== */
+  restoreSavedState();
+
+  if (bookmarkedId) {
+    let card = document.querySelector(`.card[data-id='${bookmarkedId}']`);
+    if (card) card.classList.add("bookmarked");
+  }
+
+  renderSaved();
+};
+
+/* menu helpers */
+window.toggleMenu = function(){
+  let m = document.getElementById("menu");
+  m.style.display = (m.style.display === "block") ? "none" : "block";
+};
+
+window.goTop = function(){
+  window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+};
+</script>

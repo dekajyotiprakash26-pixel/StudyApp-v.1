@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Q&A Notes</title>
+
+<style>
+
+/* ===== SOFT PAPER / GOVERNMENT PDF THEME ===== */
+
+body{
+  font-family: "Georgia", "Times New Roman", serif;
+  background:#F4E3C8;   /* paper beige */
+  color:#4b3a2f;        /* dark brown text */
+  padding:18px;
+  line-height:1.7;
+}
+
+/* Question Card */
+.card{
+  background:#F4E3C8;
+  padding:16px;
+  margin-bottom:16px;
+  border-radius:6px;
+  cursor:pointer;
+  border:1px solid #d8c7b0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+/* Question */
+.card b{
+  color:#3E3327;
+  font-size:18px;
+  font-weight:600;
+}
+
+/* Answer */
+.ans{
+  display:none;
+  margin-top:12px;
+  color:#4b3a2f;
+  font-size:16px;
+}
+
+/* Show answer */
+.card.show .ans{
+  display:block;
+}
+
+/* Topic */
+.ans small{
+  display:block;
+  margin-top:6px;
+  color:#6b5647;
+  font-style:italic;
+}
+
+/* Buttons */
+button{
+  margin-top:10px;
+  background:#e8d6bd;
+  color:#3b2a20;
+  border:1px solid #c8b49a;
+  padding:6px 10px;
+  border-radius:4px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+button:hover{
+  background:#ddc8aa;
+}
+
+/* Done button */
+button.done{
+  background:#cde0c6;
+  border-color:#7aa57a;
+  color:#2f5d2f;
+  cursor:default;
+}
+
+/* Headings */
+h2, h3{
+  color:#3b2a20;
+}
+
+/* Divider */
+hr{
+  border:none;
+  border-top:1px solid #d8c7b0;
+  margin:20px 0;
+}
+
+/* Saved + All Questions labels */
+.saved, .all-q{
+  color:#6b5647;
+}
+
+/* Bookmark highlight */
+.card.bookmarked{
+  border:2px solid #b08900;
+  background:#fff3c9;
+}
+
+/* Capitalise first letters */
+.card b,
+.ans{
+  text-transform: capitalize;
+}
+
+/* 3-dot menu */
+.menu-container{
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+}
+
+.menu-btn{
+  font-size: 22px;
+  background: #e8d6bd;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.menu{
+  display: none;
+  margin-top: 6px;
+  background: #f4e3c8;
+  border: 1px solid #c8b49a;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.menu button{
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.menu button:hover{
+  background:#ddc8aa;
+}
+
+
+/* Saved section: force Remove button to bottom */
+#savedSection .card{
+  display:flex;
+  flex-direction:column;
+}
+
+#savedSection button{
+  align-self:flex-start;   /* left aligned */
+  margin-top:12px;        /* space from question */
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="menu-container">
+  <button class="menu-btn" onclick="toggleMenu()">+</button>
+  <div id="menu" class="menu">
+     <button onclick="goTop()">Go to Top</button>
+    <button onclick="goToBookmark()">Go to Bookmark</button>
+    <button onclick="loadOriginal()">Original Order</button>
+    <button onclick="loadSet1()">Random Set 1</button>
+    <button onclick="loadSet2()">Random Set 2</button>
+  </div>
+</div>
+
+<h2>ASSAM HISTORY</h2>
+
+<h3 class="saved">Saved (Weak) Questions</h3>
+<div id="savedSection"></div>
+
+<hr>
+
+
+
+<h3 class="all-q">All Questions</h3>
+<h3 id="qCount">Total Questions: 0</h3>
+
+
+<div id="allQuestions">
+
+
+
+
+<!-- PASTE EXCEL CONTENT BELOW -->
+
+
+
+
+
+
+
+
+
+
+
+
+<div class='card' data-id='2' onclick="this.classList.toggle('show')"><b>who became the king after udayaditya singha</b><div class='ans'>ramdhwaj singha @suklampha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='3' onclick="this.classList.toggle('show')"><b>which ruler reign is known as the rise of deberas power</b><div class='ans'>ramdhwaj singha @suklampha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='4' onclick="this.classList.toggle('show')"><b>deberea' power risen in the reign of</b><div class='ans'>ramdhwaj singha @suklampha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='5' onclick="this.classList.toggle('show')"><b>after which ahom king marked the ten year of power struggle in ahom kingdom</b><div class='ans'>ramdhwaj singha @suklampha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='6' onclick="this.classList.toggle('show')"><b>debera @</b><div class='ans'>lesai<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='7' onclick="this.classList.toggle('show')"><b>barbaruah during ramdhwaj singha</b><div class='ans'>debera barbaruah<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='8' onclick="this.classList.toggle('show')"><b>which years are marked as era of political crisist in ahom kingdom</b><div class='ans'>1671 to 1681<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='9' onclick="this.classList.toggle('show')"><b>elder brother of lachit</b><div class='ans'>lalukshola borphukan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='10' onclick="this.classList.toggle('show')"><b>when and by whom udayaditya singha was killed</b><div class='ans'>in 1673 ad poisoned by debra (consipred by ramndhawj + other nobles<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='11' onclick="this.classList.toggle('show')"><b>why udayaditya singha was killed</b><div class='ans'>because he gave shelter to vaishanv reformer named chakrapani<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='12' onclick="this.classList.toggle('show')"><b>during whose reign chakrapani got shelter? Who is he</b><div class='ans'>udayaditya singha. Vaishnav reformer<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='13' onclick="this.classList.toggle('show')"><b>who was the prime minister during saraighat battle</b><div class='ans'>atan burhagohain, saraighat battle in 1671<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='14' onclick="this.classList.toggle('show')"><b>which ahom ruler is known as maju goahain</b><div class='ans'>udayaditya singha <br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='15' onclick="this.classList.toggle('show')"><b>when ramdhawaj got killed and by whom</b><div class='ans'>ramdhwaj the brother of udayaditya singha was killed by debera in 1675<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='16' onclick="this.classList.toggle('show')"><b>who became the  king after suklampha</b><div class='ans'>suklampha @ramdhwaj singha after him suhung (21 days)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='17' onclick="this.classList.toggle('show')"><b>shortest rulling king of ahom</b><div class='ans'>suhung<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='18' onclick="this.classList.toggle('show')"><b>suhung was installed as king by</b><div class='ans'>debera barbaruah<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='19' onclick="this.classList.toggle('show')"><b>who killed suhung</b><div class='ans'>debera barbaruah<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='20' onclick="this.classList.toggle('show')"><b>who became king after suhung</b><div class='ans'>gobar raja<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='21' onclick="this.classList.toggle('show')"><b>who killed debera along with</b><div class='ans'>atan burhagohain, the borgaohain , and borphukan(lanipanishia) also killed gobar raja<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='22' onclick="this.classList.toggle('show')"><b>who is sudaipha</b><div class='ans'>aka:tej singha a prince of partvatiya clan sudaipha was installed as king by atan burhagohain after the death of debera and gobar raja<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='23' onclick="this.classList.toggle('show')"><b>who is sulikpha</b><div class='ans'>sulikpha @ratnadhwaj became the king after sudaipha+atan burhagohain reign, installed by lalukshola barphukan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='24' onclick="this.classList.toggle('show')"><b>who became king at just 14 years in ahom? Who helped him?</b><div class='ans'>sullikpha @ratnadhwaj installed as king by lalukshola barphukan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='25' onclick="this.classList.toggle('show')"><b>who helped the mohammadans to occupy guwahati</b><div class='ans'>lalukshola borphukan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='26' onclick="this.classList.toggle('show')"><b>atan burhagohain was assasinated by</b><div class='ans'>lalulkshola + sulikpha @ratnadhwaj<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='27' onclick="this.classList.toggle('show')"><b>during the reign of whom many ahom prince mutilated </b><div class='ans'>sulikpha @ratnadhwaj + lalukshola<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='28' onclick="this.classList.toggle('show')"><b>son name of gobar raja</b><div class='ans'>godapani<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='29' onclick="this.classList.toggle('show')"><b>godapani run to where in fear of ___ ? Advised by?</b><div class='ans'>naga hills, lalukshola & sulikpha, joymoti<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='30' onclick="this.classList.toggle('show')"><b>jaymati was killed by whom</b><div class='ans'>lora raja @sulikpha @ratnadhwaj<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='31' onclick="this.classList.toggle('show')"><b>lalukshola barphukan was killed by</b><div class='ans'>bhotai deka, madhab tamuli, aghona kachari<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='32' onclick="this.classList.toggle('show')"><b>father of jaymati? Designation?</b><div class='ans'>laithepena borgohain<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='33' onclick="this.classList.toggle('show')"><b>joymoti death facts?</b><div class='ans'>died in jerenga patha sivsagar, in 27 march 1680, after 14days of torture, <br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='34' onclick="this.classList.toggle('show')"><b>where is jerenga pathar</b><div class='ans'>in sivsagar<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='35' onclick="this.classList.toggle('show')"><b>jaymati divas when</b><div class='ans'>27 march<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='36' onclick="this.classList.toggle('show')"><b>precedding king of godapani </b><div class='ans'>sulikpha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='37' onclick="this.classList.toggle('show')"><b>where is itakhuli</b><div class='ans'>ghy near sukreshwar<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='38' onclick="this.classList.toggle('show')"><b>first ruler to start land surveying in assam</b><div class='ans'>godadhar singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='39' onclick="this.classList.toggle('show')"><b>godadhar singha reign</b><div class='ans'>1681 to 1696<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='40' onclick="this.classList.toggle('show')"><b>godadhar singha @</b><div class='ans'>supatpha, godapani<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='41' onclick="this.classList.toggle('show')"><b>supatpha belong to which ahom clan</b><div class='ans'>aka: godapani belongs to tungkhungia clan<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='42' onclick="this.classList.toggle('show')"><b>motaks are also known as</b><div class='ans'>moamoria<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='43' onclick="this.classList.toggle('show')"><b>which ahom ruler had conflict with moamoria stra</b><div class='ans'>godadhar singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='44' onclick="this.classList.toggle('show')"><b>who shifted his capital to borkola </b><div class='ans'>gadadhar singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='45' onclick="this.classList.toggle('show')"><b>gadadhar singha's capital was</b><div class='ans'>borkola near garhgaon<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='46' onclick="this.classList.toggle('show')"><b>where is garhgaon</b><div class='ans'>sivsagar<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='47' onclick="this.classList.toggle('show')"><b>battle of itakhuli when? Reign of</b><div class='ans'>1682, gadadhar singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='48' onclick="this.classList.toggle('show')"><b>reason of battle of itakhuli </b><div class='ans'>1682, to re capture the ghy and lower assam from mughal after lalukshola handing over ghy to azam tara<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='49' onclick="this.classList.toggle('show')"><b>during battle of itakhuli who was the faujdar of mughal</b><div class='ans'>mansur khan (1682)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='50' onclick="this.classList.toggle('show')"><b>during battle of itakhuli who  was the commander of ahom</b><div class='ans'>dihingia alun barbaruah (1682)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='51' onclick="this.classList.toggle('show')"><b>mention the commanders of both side during the battle of itakhuli</b><div class='ans'>mughal: mansur khan, ahom: dihingia alun barbaruah<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='52' onclick="this.classList.toggle('show')"><b>deodhar ali built by? Route? @</b><div class='ans'>godadhar singha, from jaipur (dibrugarh) to kamargaon (golaghat), sluggers road<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='53' onclick="this.classList.toggle('show')"><b>jaipur where in assam</b><div class='ans'>dibrugarh<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='54' onclick="this.classList.toggle('show')"><b>kamargaon where in assm</b><div class='ans'>golaghat<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='55' onclick="this.classList.toggle('show')"><b>umananda temple built by? When? Where</b><div class='ans'>godadhar singha, 1694, atom the peacock island<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='56' onclick="this.classList.toggle('show')"><b>what godadhar singha did to kawaliya bhaktas</b><div class='ans'>during the reign of jayadhwaj singha false bhaktas increased so they can be exampted form state labour services but godadhar singha forced the false kawaliya bhaktas to eat flesh of swine, cow and drink wine<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='57' onclick="this.classList.toggle('show')"><b>whats the last battle bw ahoms and mughals known as</b><div class='ans'>battle of itakhuli 1682<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='58' onclick="this.classList.toggle('show')"><b>ram bapu during ahom who is he </b><div class='ans'>ram bapu the dakshinpat goshain was captured by godapani and his nose was chopped<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='59' onclick="this.classList.toggle('show')"><b>first ahom ruler to use silver coins curved with ahom language</b><div class='ans'>gadadhar singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='60' onclick="this.classList.toggle('show')"><b>king after godadhar singha</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='61' onclick="this.classList.toggle('show')"><b>rudra singha @</b><div class='ans'>sukhrungphaa @lai<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='62' onclick="this.classList.toggle('show')"><b>sukhrungpha @</b><div class='ans'>rudra singha @lai<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='63' onclick="this.classList.toggle('show')"><b>rudra singha reign</b><div class='ans'>1696 to 1714<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='64' onclick="this.classList.toggle('show')"><b>which ahome ruler is known as lai</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='65' onclick="this.classList.toggle('show')"><b>under which ruler ahom reached its zenith</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='66' onclick="this.classList.toggle('show')"><b>Most illustrious king means</b><div class='ans'>a king who is extremely famous, highly respected, and admired for great achievements.<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='67' onclick="this.classList.toggle('show')"><b>elderst son of godapani & jaymati</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='68' onclick="this.classList.toggle('show')"><b>which ruler is known for creating a coalition against mughal empire</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='69' onclick="this.classList.toggle('show')"><b>who are the two sons of godapani</b><div class='ans'>lai (rudra singha) and lesai<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='70' onclick="this.classList.toggle('show')"><b>who are the sons of rudra singha</b><div class='ans'>siva singha<pramatta singha<mohanmala maladev gohain<rajeswar singha<lakshmi singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='71' onclick="this.classList.toggle('show')"><b>capital of rudra singha</b><div class='ans'>rangpur<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='72' onclick="this.classList.toggle('show')"><b>who shifted his capital to rangpur </b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='73' onclick="this.classList.toggle('show')"><b>who is considered as the real father of ahom archeitecture</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='74' onclick="this.classList.toggle('show')"><b>Pontiff meaning</b><div class='ans'>a high religious leader / head priest<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='75' onclick="this.classList.toggle('show')"><b>which ahom ruler reinstated head of various satras which were previously persecuted</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='76' onclick="this.classList.toggle('show')"><b>rudra singha took saran to whom</b><div class='ans'> keshavdev gohain<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='77' onclick="this.classList.toggle('show')"><b>keshav dev gosain related to which ahom ruler</b><div class='ans'>rudra singha took saran from keshavdev gosain<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='78' onclick="this.classList.toggle('show')"><b>who is krishnaram bhattacharya? Related to which ahom ruler</b><div class='ans'>a famous sakta priest from bengal came during the reign of rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='79' onclick="this.classList.toggle('show')"><b>who invited krishnaram bhattacharya</b><div class='ans'>rudra singha to be his spiritual guide<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='80' onclick="this.classList.toggle('show')"><b>which ahom ruler patronged cultural works like dance and music</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='81' onclick="this.classList.toggle('show')"><b>who created a new khel/group as bairagi? Job profile</b><div class='ans'>rudra singha to look after the cultural works of other parts of india<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='82' onclick="this.classList.toggle('show')"><b>druing which ruler hindustani music got its entry to ahom</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='83' onclick="this.classList.toggle('show')"><b>bihu dance floursihed during whose rule</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='84' onclick="this.classList.toggle('show')"><b>jaysagar tank built by</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='85' onclick="this.classList.toggle('show')"><b>joydoul built by</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='86' onclick="this.classList.toggle('show')"><b>ranganath doul built by</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='87' onclick="this.classList.toggle('show')"><b>fakuwa dol built by</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='88' onclick="this.classList.toggle('show')"><b>rudra singha builts</b><div class='ans'>namndang stone bridge, rangpur, joysagar tank, joydoul, ranganath doul, fakuwa doul, khorikotia ali, meteka ali, duburi ali, rangghar with bamboo<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='89' onclick="this.classList.toggle('show')"><b>khorikotia ali built by</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='90' onclick="this.classList.toggle('show')"><b>meteka ali built by</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='91' onclick="this.classList.toggle('show')"><b>duburi ali built by</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='92' onclick="this.classList.toggle('show')"><b>who abolished the system of human sacrifice during singari ghar utha ceremony</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='93' onclick="this.classList.toggle('show')"><b>post gayan baruah was created during the reign of? Job profile</b><div class='ans'>rudra singha, related to dance and music<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='94' onclick="this.classList.toggle('show')"><b>sensuwa baruah post created by? Job profile</b><div class='ans'>rudra singha, sports activity<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='95' onclick="this.classList.toggle('show')"><b>kukurasowa baruah post created by? Job profile</b><div class='ans'>rudra singha, sports activity<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='96' onclick="this.classList.toggle('show')"><b>namdang stone bridge by? When</b><div class='ans'>rudra singha in 1703<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='97' onclick="this.classList.toggle('show')"><b>rangghar with bamboo vs real rangghar built by</b><div class='ans'>rangghar (bamboo): rudra singha, real rangghar: pramatta singha in 1746<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='98' onclick="this.classList.toggle('show')"><b>Asia’s oldest surviving amphitheatre</b><div class='ans'>Rang Ghar<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='99' onclick="this.classList.toggle('show')"><b>Rang Ghar was mainly used for</b><div class='ans'>Sports and cultural events <br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='100' onclick="this.classList.toggle('show')"><b>the construction of karengghar (7 storied) started during the reign of? Completed by</b><div class='ans'>rudra singha, rajeshwar singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='101' onclick="this.classList.toggle('show')"><b>posts created by rudra singha + job profile</b><div class='ans'>bairagi (culture), gayan baruah (music & dance), sensuwa kukurasuwa baruah (sports), bayanbaruah <br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='102' onclick="this.classList.toggle('show')"><b>court poet of rudra singha</b><div class='ans'>kaviraj chakraborty<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='103' onclick="this.classList.toggle('show')"><b>kaviraj chakraborty was court poet of</b><div class='ans'>rudra singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='104' onclick="this.classList.toggle('show')"><b>Brahma Vaivarta Purana belongs to which tradition?</b><div class='ans'>Vaishnavism<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='105' onclick="this.classList.toggle('show')"><b>The central theme of Brahma Vaivarta Purana is</b><div class='ans'>Radha–Krishna devotion<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='106' onclick="this.classList.toggle('show')"><b>The Brahma Vaivarta Purana is attributed to</b><div class='ans'>ved vyasa<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='107' onclick="this.classList.toggle('show')"><b>who translated Brahma Vaivarta Purana to assamese</b><div class='ans'>kaviraj chakraborty<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='108' onclick="this.classList.toggle('show')"><b>who wrote abhigyanamshakuntalam? What is it? Who translated it to assamese</b><div class='ans'>kalidas, natak(play/drama), kaviraj chakraborty<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='109' onclick="this.classList.toggle('show')"><b>sankha sura badha kavya was composed by</b><div class='ans'>kaviraj chakraborty<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='110' onclick="this.classList.toggle('show')"><b>what is sankhasura badha kavya? Author?</b><div class='ans'>Sankha Sura Badha Kavya is a medieval Assamese Vaishnavite poem describing Krishna’s slaying of the demon Shankha Sura. Composed by kaviraj chakraborty<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='111' onclick="this.classList.toggle('show')"><b>who became king after rudra singha</b><div class='ans'>shiva singha @sutanpha (son)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='112' onclick="this.classList.toggle('show')"><b>krishnaram bhattacharya enters ahom during king? Became parvatiya goshain during king?</b><div class='ans'>rudra singha, shiva singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='113' onclick="this.classList.toggle('show')"><b>who made krishnaram bhattacharya parvatiya goshain and also gave the management of kamakhya temple</b><div class='ans'>shiva singha @sutanpha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='114' onclick="this.classList.toggle('show')"><b>mention all the wifes of shiva singha</b><div class='ans'>phuleshwari konwari (pramatheshwari/phulmati), draupadi (ambika), enadari (sarbeshwari)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='115' onclick="this.classList.toggle('show')"><b>who is phuleshwari konwari? Builts</b><div class='ans'>first wife of sutanpha, gaurisagar tank & a sanskrit school<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='116' onclick="this.classList.toggle('show')"><b>who is draupadi? Builts</b><div class='ans'>2nd wife of sutanpha + sister of phuleshwari, sibsagar tank, shiva dol, vishnu dol, devi dol<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='117' onclick="this.classList.toggle('show')"><b>who excavated gaurisagar tank</b><div class='ans'>phuleshwari konwari (pramatheshwari/phulmati) (1st wife of sutanpha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='118' onclick="this.classList.toggle('show')"><b>who established a sanskrit school in ahom kingdom</b><div class='ans'>phuleshwari konwari (pramatheshwari/phulmati) (1st wife of sutanpha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='119' onclick="this.classList.toggle('show')"><b>who excavated shivsagar tank</b><div class='ans'>draupadi @ambika (sister of phuleshwari) (2nd wife of sutanpha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='120' onclick="this.classList.toggle('show')"><b>who built shiva doul</b><div class='ans'>draupadi @ambika (sister of phuleshwari) (2nd wife of sutanpha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='121' onclick="this.classList.toggle('show')"><b>who built vishnu doul</b><div class='ans'>draupadi @ambika (sister of phuleshwari) (2nd wife of sutanpha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='122' onclick="this.classList.toggle('show')"><b>who built devi doul</b><div class='ans'>draupadi @ambika (sister of phuleshwari) (2nd wife of sutanpha)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='123' onclick="this.classList.toggle('show')"><b>dirgheswari temple built by? Where?</b><div class='ans'>shiva singha, north ghy<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='124' onclick="this.classList.toggle('show')"><b>shaktism became the state religion when</b><div class='ans'>during shiva singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='125' onclick="this.classList.toggle('show')"><b>druing which rule moamoriya mahanta humiliated and how</b><div class='ans'>shiva singha, by snearing the blood on their head<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='126' onclick="this.classList.toggle('show')"><b>court poet of shiva singha</b><div class='ans'>sukumar borkaith<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='127' onclick="this.classList.toggle('show')"><b>who is sukumar borkaith?</b><div class='ans'>court poet of shiva singha worte hatvidyarnava (a book on elephant)<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='128' onclick="this.classList.toggle('show')"><b>who wrote hastividyarnava? Illustration works done by</b><div class='ans'>sukumar borkaith, dilbar and dosai<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='129' onclick="this.classList.toggle('show')"><b>first european to visit assam? During reign</b><div class='ans'>james mill, shiva singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='130' onclick="this.classList.toggle('show')"><b>history of british india (1817)' writtn by </b><div class='ans'>james mill first eorupean in ahom court during shiva singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='131' onclick="this.classList.toggle('show')"><b>which ahom ruler had a very stong spy system</b><div class='ans'>shiva singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='132' onclick="this.classList.toggle('show')"><b>who was the first to use persian legend in ahom coins</b><div class='ans'>phuleshwari + shiva singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='133' onclick="this.classList.toggle('show')"><b>who became king after shiva singha</b><div class='ans'>pramatta singha @sunenpha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='134' onclick="this.classList.toggle('show')"><b>sunenpha became king after which king</b><div class='ans'>aka: pramatta singha became king afer shiva singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='135' onclick="this.classList.toggle('show')"><b>rangghar was built by</b><div class='ans'>pramatta singha @sunenpha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='136' onclick="this.classList.toggle('show')"><b>oldest ampithetre in asia</b><div class='ans'>rangghar by pramatta singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='137' onclick="this.classList.toggle('show')"><b>rudreshwar temple built by? Where</b><div class='ans'>pramatta singha @sunenpha, ghy<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='138' onclick="this.classList.toggle('show')"><b>sukleshwar temple built by? Where</b><div class='ans'>pramatta singha @sunenpha, ghy<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='139' onclick="this.classList.toggle('show')"><b>singhdwar built by</b><div class='ans'>pramatta singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='140' onclick="this.classList.toggle('show')"><b>kirti chandra was appointed as barbaruah by whom</b><div class='ans'>pramatta singha<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='141' onclick="this.classList.toggle('show')"><b>makkah, madinah, riyadh, dubai, abu dhabi put it in saudi arabia & uae map</b><div class='ans'>(big one) saudi arabia: riyadh, makkah, madina, (small) uae: abu dhabi, dubai<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+<div class='card' data-id='142' onclick="this.classList.toggle('show')"><b>dubai where</b><div class='ans'>uae<br><small>Topic: after pratap singha (1603) </small><br><button onclick="saveQuestion(event, this)">Save</button> <button onclick="bookmarkQuestion(event, this)">Bookmark</button></div></div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- PASTE EXCEL CONTENT above -->
+
+<script>
+window.onload = function () {
+
+  function updateQuestionCount() {
+    let count = document.querySelectorAll("#allQuestions .card").length;
+    document.getElementById("qCount").innerText =
+      "Total Questions: " + count;
+  }
+
+  /* ================== STORAGE KEYS ================== */
+  const PAGE = location.pathname;
+
+  const KEY_SET1 = "order_set1_" + PAGE;
+  const KEY_SET2 = "order_set2_" + PAGE;
+  const KEY_ACTIVE_SET = "activeSet_" + PAGE;
+
+  const KEY_SAVED = "savedQ_" + PAGE;
+  const KEY_BOOKMARK = "bookmarkQ_" + PAGE;
+
+  /* ================== LOAD STORED DATA ================== */
+  let saved = JSON.parse(localStorage.getItem(KEY_SAVED)) || [];
+  let bookmarkedId = localStorage.getItem(KEY_BOOKMARK);
+  let activeSet = localStorage.getItem(KEY_ACTIVE_SET) || "original";
+
+  let container = document.getElementById("allQuestions");
+  let cards = Array.from(document.querySelectorAll(".card"));
+
+  // move all cards into container once
+  cards.forEach(card => container.appendChild(card));
+
+  /* ================== ORIGINAL ORDER ================== */
+  const originalOrder = cards.map(c => c.dataset.id);
+
+  /* ================== RANDOM ORDER GENERATOR ================== */
+  function generateRandomOrder(base) {
+    let arr = [...base];
+    for (let i = arr.length - 1; i > 0; i--) {
+      let j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  /* ================== INITIALISE FIXED RANDOM SETS ================== */
+  if (!localStorage.getItem(KEY_SET1)) {
+    localStorage.setItem(KEY_SET1, JSON.stringify(generateRandomOrder(originalOrder)));
+  }
+
+  if (!localStorage.getItem(KEY_SET2)) {
+    localStorage.setItem(KEY_SET2, JSON.stringify(generateRandomOrder(originalOrder)));
+  }
+
+  /* ================== APPLY ORDER ================== */
+  function applyOrder(order) {
+    order.forEach(id => {
+      let el = cards.find(c => c.dataset.id === id);
+      if (el) container.appendChild(el);
+    });
+  }
+
+  /* ================== RESTORE SAVED STATE ================== */
+  function restoreSavedState() {
+    saved.forEach(id => {
+      let card = document.querySelector(`.card[data-id='${id}']`);
+      if (card) markDone(card);
+    });
+  }
+
+  /* ================== APPLY LAST ACTIVE SET ================== */
+  if (activeSet === "set1") {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET1)));
+  } else if (activeSet === "set2") {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET2)));
+  } else {
+    applyOrder(originalOrder);
+  }
+
+  updateQuestionCount();
+
+  /* ================== SAVE QUESTION ================== */
+  window.saveQuestion = function (e, btn) {
+    e.stopPropagation();
+    let card = btn.closest(".card");
+    let id = card.dataset.id;
+
+    if (!saved.includes(id)) {
+      saved.push(id);
+      localStorage.setItem(KEY_SAVED, JSON.stringify(saved));
+      markDone(card);
+      renderSaved();
+    }
+  };
+
+  /* ================== BOOKMARK QUESTION ================== */
+  window.bookmarkQuestion = function (e, btn) {
+    e.stopPropagation();
+
+    document.querySelectorAll(".card.bookmarked")
+      .forEach(c => c.classList.remove("bookmarked"));
+
+    let card = btn.closest(".card");
+    let id = card.dataset.id;
+
+    localStorage.setItem(KEY_BOOKMARK, id);
+    card.classList.add("bookmarked");
+  };
+
+  /* ================== GO TO BOOKMARK ================== */
+  window.goToBookmark = function () {
+    let id = localStorage.getItem(KEY_BOOKMARK);
+    if (!id) return alert("No bookmark set");
+
+    let card = document.querySelector(`.card[data-id='${id}']`);
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("bookmarked");
+    }
+  };
+
+  /* ================== SET SWITCHERS ================== */
+  window.loadOriginal = function () {
+    applyOrder(originalOrder);
+    localStorage.setItem(KEY_ACTIVE_SET, "original");
+    restoreSavedState();
+    renderSaved();
+    updateQuestionCount();
+  };
+
+  window.loadSet1 = function () {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET1)));
+    localStorage.setItem(KEY_ACTIVE_SET, "set1");
+    restoreSavedState();
+    renderSaved();
+    updateQuestionCount();
+  };
+
+  window.loadSet2 = function () {
+    applyOrder(JSON.parse(localStorage.getItem(KEY_SET2)));
+    localStorage.setItem(KEY_ACTIVE_SET, "set2");
+    restoreSavedState();
+    renderSaved();
+    updateQuestionCount();
+  };
+
+  /* ================== HELPERS ================== */
+  function markDone(card) {
+    let btn = card.querySelector("button");
+    btn.textContent = "Done";
+    btn.disabled = true;
+    btn.classList.add("done");
+  }
+
+  function resetButton(card) {
+    let btn = card.querySelector("button");
+    btn.textContent = "Save";
+    btn.disabled = false;
+    btn.classList.remove("done");
+  }
+
+  function renderSaved() {
+    let box = document.getElementById("savedSection");
+    box.innerHTML = "";
+
+    saved.forEach(id => {
+      let original = document.querySelector(`.card[data-id='${id}']`);
+      if (!original) return;
+
+      let clone = original.cloneNode(true);
+      clone.querySelectorAll("button").forEach(b => b.remove());
+
+      let rm = document.createElement("button");
+      rm.textContent = "Remove";
+      rm.onclick = function (e) {
+        e.stopPropagation();
+        removeSaved(id);
+      };
+
+      clone.appendChild(rm);
+      box.appendChild(clone);
+    });
+  }
+
+  function removeSaved(id) {
+    saved = saved.filter(x => x !== id);
+    localStorage.setItem(KEY_SAVED, JSON.stringify(saved));
+
+    let card = document.querySelector(`.card[data-id='${id}']`);
+    if (card) resetButton(card);
+
+    renderSaved();
+  }
+
+  /* ================== RESTORE STATES ================== */
+  restoreSavedState();
+
+  if (bookmarkedId) {
+    let card = document.querySelector(`.card[data-id='${bookmarkedId}']`);
+    if (card) card.classList.add("bookmarked");
+  }
+
+  renderSaved();
+};
+
+/* menu helpers */
+window.toggleMenu = function(){
+  let m = document.getElementById("menu");
+  m.style.display = (m.style.display === "block") ? "none" : "block";
+};
+
+window.goTop = function(){
+  window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+};
+</script>
